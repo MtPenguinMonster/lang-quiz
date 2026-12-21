@@ -2,6 +2,22 @@
 <head>
 <title>Language Quiz</title>
 <script>
+var quiz_done = false;
+var qnum = 0;
+var score = 0;
+var question_set = [];
+
+function init(){
+  qnum = 0; // TODO: Load from memory
+
+  // Load questions from file
+}
+
+function answer(option){
+  // Check if correct; if so, gain points
+  // Move to next question
+  qnum++;
+}
 
 </script>
 <style>
@@ -10,19 +26,19 @@ body {
 }
 </style>
 </head>
-<body>
+<body onload="init()">
 <header>
 <h1>Language Quiz</h1>
-<p>Think you can tell what language something is written in by reading it?</p>
+<p>Think you can tell what language something is written in just by reading it?</p>
 </header>
 <question>
 <h2 id="qnum">1 / 20</h2>
-<div id="qtext">Sample</div>
+<div id="qtext">Question</div>
 <buttons>
-<button id="b0">Option A</button>
-<button id="b1">Option B</button>
-<button id="b2">Option C</button>
-<button id="b3">Option D</button>
+<button id="b0" onclick="answer(0)">Option A</button>
+<button id="b1" onclick="answer(1)">Option B</button>
+<button id="b2" onclick="answer(2)">Option C</button>
+<button id="b3" onclick="answer(3)">Option D</button>
 </buttons>
 </question>
 </body>
