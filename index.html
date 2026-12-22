@@ -5,24 +5,61 @@
 var quiz_done = false;
 var qnum = 0;
 var score = 0;
-var question_set = [];
+var question_set = ["What language is this sentence in?|*English|French|Korean|Spanish","¿En que idioma es esta frase?|French|*Spanish|Portuguese|Arabic","What language is this sentence in?|*English|French|Korean|Spanish","¿En que idioma es esta frase?|French|*Spanish|Portuguese|Arabic"];
+var correct_opts = [];
 
 function init(){
   qnum = 0; // TODO: Load from memory
 
   // Load questions from file
+  load_question(0);
+}
+
+function load_question(num){
+  let qarr = question_set[num].split("|");
+  correct_opts = [];
+  document.getElementById("qnum").innerHTML = (num+1)+" / 20";
+  document.getElementById("qtext").innerHTML = qarr[0];
+  for(let i = 0;i<4;i++){
+    let ans = qarr[(i+1)];
+    if(ans[0]=="*"){
+      correct_opts.push(i);
+      ans = ans.slice(1);
+    }
+    document.getElementById("b"+i).innerHTML = ans;
+  }
 }
 
 function answer(option){
   // Check if correct; if so, gain points
+  if(correct_opts.includes(option)){
+    score++;
+  }
   // Move to next question
   qnum++;
+  if(qnum == 20){
+    end_quiz();
+  }
+  load_question(qnum);
+}
+
+function end_quiz(){
+  document.getElementsByTagName("question")[0].style.display = "none";
+  document.getElementsByTagName("results")[0].style.display = "block";
+}
+
+function share(){
+  // Copy result to clipboard
 }
 
 </script>
 <style>
 body {
   text-align: center;
+}
+
+results {
+  display: none;
 }
 </style>
 </head>
@@ -33,7 +70,7 @@ body {
 </header>
 <question>
 <h2 id="qnum">1 / 20</h2>
-<div id="qtext">Question</div>
+<p id="qtext">Question</p>
 <buttons>
 <button id="b0" onclick="answer(0)">Option A</button>
 <button id="b1" onclick="answer(1)">Option B</button>
@@ -41,4 +78,9 @@ body {
 <button id="b3" onclick="answer(3)">Option D</button>
 </buttons>
 </question>
+<results>
+<h2 id="score">You got 19/20 correct!</h2>
+<p id="scoresub">Well done!</p>
+<button id="bs" onclick="share()">Share</button>
+</results>
 </body>

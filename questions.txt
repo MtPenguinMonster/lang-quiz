@@ -1,2 +1,3 @@
-What language is this sentence in? |* English | French | Korean | Spanish
+What language is this sentence in?|*English|French|Korean|Spanish
+¿En que idioma es esta frase?|French|*Spanish|Portuguese|Arabic
 
